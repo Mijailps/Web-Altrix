@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Altrix Solutions LLC — El puente legal entre Latinoamérica y EE.UU.</title>
+  <meta name="description" content="Altrix Solutions LLC actúa como puente corporativo entre empresas latinoamericanas y proveedores en Estados Unidos. Intermediación comercial, contratos en USD, LLC activa en Florida." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Altrix Solutions LLC — El puente legal entre Latinoamérica y EE.UU." />
+  <meta property="og:description" content="Tu operación en EE.UU., con el respaldo de una LLC activa en Florida. Intermediamos contratos, facturas en USD y trading corporativo." />
+  <meta property="og:url" content="https://altrixsolutionsllc.com/" />
+  <meta property="og:site_name" content="Altrix Solutions LLC" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Altrix Solutions LLC" />
+  <meta name="twitter:description" content="El puente legal entre Latinoamérica y EE.UU." />
+  <link rel="canonical" href="https://altrixsolutionsllc.com/" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anta&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- AOS Animate on Scroll -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <style>
+    /* ─── DESIGN TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --navy:      #0D1B3E;
+      --blue:      #1B4FBB;
+      --blue-dark: #1640A0;
+      --red:       #E63329;
+      --slate:     #8A9BB0;
+      --card-bg:   #1A2D5A;
+      --off-white: #F4F7FC;
+      --white:     #FFFFFF;
+      --border:    #E2E8F0;
+
+      --font-head: 'Anta', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --max-w: 1200px;
+      --nav-h: 72px;
+      --radius: 12px;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ─── RESET ─────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      color: var(--navy);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* ─── UTILITY ────────────────────────────────────────────────────── */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+      line-height: 1.15;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1.0625rem;
+      color: var(--slate);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+    }
+    .btn-primary:hover {
+      background: var(--blue-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(27, 79, 187, 0.35);
+    }
+    .btn-ghost {
+      border: 1.5px solid var(--navy);
+      color: var(--navy);
+    }
+    .btn-ghost:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: rgba(27, 79, 187, 0.05);
+    }
+    .btn-cta {
+      background: var(--red);
+      color: var(--white);
+    }
+    .btn-cta:hover {
+      background: #cc2b22;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(230, 51, 41, 0.35);
+    }
+
+    /* ─── NAV ────────────────────────────────────────────────────────── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      transition: box-shadow var(--transition);
+    }
+    #nav.scrolled {
+      box-shadow: 0 2px 24px rgba(13, 27, 62, 0.08);
+    }
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .nav-logo-main {
+      font-family: var(--font-head);
+      font-size: 1.375rem;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+    }
+    .nav-logo-sub {
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-top: 1px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--navy);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 2px;
+      background: var(--blue);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { margin-left: 8px; padding: 10px 22px; font-size: 0.875rem; }
+
+    /* Hamburger */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--navy);
+      border-radius: 2px;
+      transition: all var(--transition);
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--nav-h); left: 0; right: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 24px;
+      z-index: 999;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 8px 32px rgba(13,27,62,0.12);
+    }
+    #mobile-menu.open { display: flex; }
+    #mobile-menu a {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--navy);
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      transition: color var(--transition);
+    }
+    #mobile-menu a:hover { color: var(--blue); }
+    #mobile-menu a:last-child { border-bottom: none; }
+    .mobile-cta {
+      margin-top: 16px;
+      text-align: center;
+      background: var(--blue) !important;
+      color: var(--white) !important;
+      border-radius: 8px;
+      padding: 14px !important;
+      border: none !important;
+    }
+
+    /* ─── HERO ───────────────────────────────────────────────────────── */
+    #hero {
+      padding-top: calc(var(--nav-h) + 80px);
+      padding-bottom: 100px;
+      background: var(--white);
+      overflow: hidden;
+      position: relative;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--off-white) 0%, rgba(27,79,187,0.04) 100%);
+      clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+      z-index: 0;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(27,79,187,0.08);
+      border: 1px solid rgba(27,79,187,0.2);
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--blue);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+    .hero-eyebrow span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+    .hero-title {
+      font-family: var(--font-head);
+      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      line-height: 1.1;
+      color: var(--navy);
+      margin-bottom: 24px;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--blue);
+    }
+    .hero-sub {
+      font-size: 1.0625rem;
+      color: var(--slate);
+      line-height: 1.75;
+      margin-bottom: 40px;
+      max-width: 480px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+    .hero-stat-num {
+      font-family: var(--font-mono);
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.8125rem;
+      color: var(--slate);
+      margin-top: 4px;
+    }
+
+    /* ─── BRIDGE DIAGRAM ─────────────────────────────────────────────── */
+    .bridge-diagram {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      position: relative;
+    }
+    .bridge-nodes {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      width: 100%;
+    }
+    .bridge-node {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .bridge-node-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bridge-node-icon.latam {
+      background: rgba(27,79,187,0.1);
+      border: 2px solid rgba(27,79,187,0.25);
+    }
+    .bridge-node-icon.altrix {
+      background: var(--blue);
+      box-shadow: 0 0 0 0 rgba(27,79,187,0.4);
+      animation: pulse-node 2.5s ease-in-out infinite;
+    }
+    @keyframes pulse-node {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(27,79,187,0.4); }
+      50% { box-shadow: 0 0 0 16px rgba(27,79,187,0); }
+    }
+    .bridge-node-icon.usa {
+      background: rgba(13,27,62,0.08);
+      border: 2px solid rgba(13,27,62,0.2);
+    }
+    .bridge-node-label {
+      font-family: var(--font-head);
+      font-size: 0.8125rem;
+      text-align: center;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+    }
+    .bridge-node-sub {
+      font-size: 0.7rem;
+      color: var(--slate);
+      text-align: center;
+      margin-top: -8px;
+    }
+    .bridge-connector {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 0 4px;
+      margin-bottom: 28px;
+    }
+    .bridge-arrow-line {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--blue) 50%, transparent 50%);
+      background-size: 12px 2px;
+      position: relative;
+      overflow: hidden;
+    }
+    .bridge-arrow-line::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(27,79,187,0.8), transparent);
+      animation: flow-arrow 1.8s linear infinite;
+    }
+    @keyframes flow-arrow {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+    .bridge-arrow-tip {
+      width: 0; height: 0;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 8px solid var(--blue);
+      margin-left: -2px;
+      align-self: center;
+    }
+    .bridge-arrow-row {
+      display: flex;
+      align-items: center;
+    }
+    .bridge-services-list {
+      margin-top: 32px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .bridge-service-tag {
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .bridge-service-tag:hover {
+      border-color: var(--blue);
+      background: rgba(27,79,187,0.04);
+    }
+    .bridge-service-tag svg { flex-shrink: 0; }
+
+    /* ─── SERVICES ───────────────────────────────────────────────────── */
+    #servicios {
+      padding: 100px 0;
+      background: var(--off-white);
+    }
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--blue);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .service-card:hover {
+      border-color: rgba(27,79,187,0.25);
+      box-shadow: 0 12px 40px rgba(27,79,187,0.1);
+      transform: translateY(-4px);
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      background: rgba(27,79,187,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .service-num {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--slate);
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+    .service-title {
+      font-family: var(--font-head);
+      font-size: 1.125rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+    .service-desc {
+      font-size: 0.875rem;
+      color: var(--slate);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .service-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      background: rgba(27,79,187,0.08);
+      color: var(--blue);
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    /* ─── HOW IT WORKS ───────────────────────────────────────────────── */
+    #como-funciona {
+      padding: 100px 0;
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+    #como-funciona::before {
+      content: '';
+      position: absolute;
+      top: -40%; right: -10%;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(27,79,187,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .how-header { margin-bottom: 64px; }
+    .how-header .section-label { color: rgba(138,155,176,0.8); }
+    .how-header .section-title { color: var(--white); }
+    .how-header .section-sub { color: var(--slate); }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: start;
+      gap: 0;
+    }
+    .step-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      transition: all var(--transition);
+      position: relative;
+    }
+    .step-card:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(27,79,187,0.4);
+    }
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: rgba(27,79,187,0.3);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+    .step-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: rgba(27,79,187,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .step-title {
+      font-family: var(--font-head);
+      font-size: 1.125rem;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .step-desc {
+      font-size: 0.875rem;
+      color: var(--slate);
+      line-height: 1.7;
+    }
+    .step-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      padding-top: 80px;
+    }
+    .step-arrow svg { opacity: 0.3; }
+
+    /* ─── WHY ALTRIX ─────────────────────────────────────────────────── */
+    #por-que-altrix {
+      padding: 100px 0;
+      background: var(--white);
+    }
+    .why-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .why-left .section-sub { margin-bottom: 40px; }
+    .why-sectors {
+      margin-top: 40px;
+    }
+    .why-sectors-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 14px;
+    }
+    .why-sectors-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .why-chip {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 100px;
+    }
+    .differentiators {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .diff-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--off-white);
+      transition: all var(--transition);
+    }
+    .diff-item:hover {
+      border-color: rgba(27,79,187,0.3);
+      background: white;
+      box-shadow: 0 4px 20px rgba(27,79,187,0.07);
+    }
+    .diff-icon {
+      width: 44px; height: 44px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: rgba(27,79,187,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .diff-title {
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 0.9375rem;
+      margin-bottom: 4px;
+    }
+    .diff-desc {
+      font-size: 0.8125rem;
+      color: var(--slate);
+      line-height: 1.6;
+    }
+
+    /* ─── CONTACT ────────────────────────────────────────────────────── */
+    #contacto {
+      padding: 100px 0;
+      background: var(--off-white);
+    }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+    .contact-info .section-sub { margin-bottom: 40px; }
+    .contact-details { display: flex; flex-direction: column; gap: 20px; }
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .contact-detail-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: rgba(27,79,187,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-detail-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate);
+      margin-bottom: 2px;
+    }
+    .contact-detail-value {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--navy);
+      transition: color var(--transition);
+    }
+    .contact-detail-value:hover { color: var(--blue); }
+    .contact-promise {
+      margin-top: 36px;
+      padding: 20px 24px;
+      background: rgba(27,79,187,0.06);
+      border: 1px solid rgba(27,79,187,0.15);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .contact-promise-icon { flex-shrink: 0; }
+    .contact-promise-text {
+      font-size: 0.875rem;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+    .contact-promise-text strong { color: var(--blue); }
+
+    /* Form */
+    .contact-form-wrap {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: 0 4px 32px rgba(13,27,62,0.06);
+    }
+    .form-title {
+      font-family: var(--font-head);
+      font-size: 1.375rem;
+      color: var(--navy);
+      margin-bottom: 28px;
+    }
+    .form-grid { display: grid; gap: 20px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.02em;
+    }
+    .form-label span { color: var(--red); }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--navy);
+      background: var(--white);
+      transition: all var(--transition);
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--slate); opacity: 0.7; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(27,79,187,0.12);
+    }
+    .form-input:invalid:not(:placeholder-shown) { border-color: var(--red); }
+    .form-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238A9BB0' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+    .form-select option { color: var(--navy); }
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .form-submit {
+      width: 100%;
+      padding: 14px 28px;
+      font-size: 1rem;
+    }
+    .form-success {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+      gap: 16px;
+    }
+    .form-success.show { display: flex; }
+    .form-success-icon {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: rgba(27,79,187,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .form-success h3 {
+      font-family: var(--font-head);
+      font-size: 1.25rem;
+      color: var(--navy);
+    }
+    .form-success p { font-size: 0.9rem; color: var(--slate); }
+
+    /* ─── FOOTER ─────────────────────────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      padding: 56px 0 32px;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      flex-wrap: wrap;
+    }
+    .footer-brand {
+      max-width: 300px;
+    }
+    .footer-logo-main {
+      font-family: var(--font-head);
+      font-size: 1.5rem;
+      color: var(--white);
+      letter-spacing: 0.04em;
+    }
+    .footer-logo-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-top: 2px;
+    }
+    .footer-tagline {
+      font-size: 0.875rem;
+      color: var(--slate);
+      margin-top: 16px;
+      line-height: 1.6;
+    }
+    .footer-links {
+      display: flex;
+      gap: 64px;
+      flex-wrap: wrap;
+    }
+    .footer-col-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 16px;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.65);
+      transition: color var(--transition);
+    }
+    .footer-col ul a:hover { color: var(--white); }
+    .footer-bottom {
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-copy {
+      font-size: 0.8125rem;
+      color: var(--slate);
+    }
+    .footer-legal {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-legal a {
+      font-size: 0.8125rem;
+      color: var(--slate);
+      transition: color var(--transition);
+    }
+    .footer-legal a:hover { color: var(--white); }
+
+    /* ─── AOS OVERRIDES ──────────────────────────────────────────────── */
+    [data-aos] { pointer-events: none; }
+    [data-aos].aos-animate { pointer-events: auto; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .step-arrow { display: none; }
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      #hero::before { display: none; }
+      .hero-title { font-size: clamp(2rem, 6vw, 2.75rem); }
+      .why-inner { grid-template-columns: 1fr; gap: 48px; }
+      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+      .services-header { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .hero-stats { gap: 24px; flex-wrap: wrap; }
+      .services-grid { grid-template-columns: 1fr; }
+      .bridge-nodes {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .bridge-connector {
+        transform: rotate(90deg);
+        padding: 4px 0;
+        margin: 0;
+      }
+      .bridge-services-list { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-links { gap: 32px; }
+      .footer-top { flex-direction: column; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      #hero { padding-top: calc(var(--nav-h) + 48px); padding-bottom: 64px; }
+      #servicios, #como-funciona, #por-que-altrix, #contacto { padding: 72px 0; }
+      .contact-form-wrap { padding: 28px 20px; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ═══ NAV ══════════════════════════════════════════════════════════════ -->
+<nav id="nav" role="navigation" aria-label="Navegación principal">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="Altrix Solutions LLC — Inicio">
+        <span class="nav-logo-main">ALTRIX</span>
+        <span class="nav-logo-sub">Solutions LLC</span>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#por-que-altrix">Por qué Altrix</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+
+      <a href="#contacto" class="btn btn-primary nav-cta" aria-label="Solicitar consulta gratuita">Consultar</a>
+
+      <button class="nav-hamburger" id="hamburger" aria-label="Menú" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" role="dialog" aria-label="Menú móvil">
+  <a href="#servicios" class="mobile-link">Servicios</a>
+  <a href="#como-funciona" class="mobile-link">Cómo funciona</a>
+  <a href="#por-que-altrix" class="mobile-link">Por qué Altrix</a>
+  <a href="#contacto" class="mobile-link">Contacto</a>
+  <a href="#contacto" class="mobile-cta">Consulta gratuita →</a>
+</div>
+
+<!-- ═══ MAIN ══════════════════════════════════════════════════════════════ -->
+<main>
+
+<!-- ─── HERO ──────────────────────────────────────────────────────────── -->
+<section id="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="hero-inner">
+
+      <!-- Copy -->
+      <div class="hero-copy">
+        <div class="hero-eyebrow">
+          <div class="hero-eyebrow-dot" aria-hidden="true"></div>
+          <span>LLC activa · Miami, Florida</span>
+        </div>
+
+        <h1 class="hero-title" id="hero-title">
+          El puente legal entre<br /><em>Latinoamérica</em><br />y EE.UU.
+        </h1>
+
+        <p class="hero-sub">
+          Tu operación en Estados Unidos, con el respaldo de una LLC activa en Florida.
+          Intermediamos contratos, emitimos facturas en USD y facilitamos trading corporativo
+          — sin que necesites abrir tu propia empresa.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contacto" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+            Consulta gratis
+          </a>
+          <a href="#como-funciona" class="btn btn-ghost">
+            ¿Cómo funciona?
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </a>
+        </div>
+
+        <div class="hero-stats" aria-label="Datos clave">
+          <div class="hero-stat">
+            <div class="hero-stat-num">USD</div>
+            <div class="hero-stat-label">Facturas válidas</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">24h</div>
+            <div class="hero-stat-label">Tiempo de respuesta</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">FL</div>
+            <div class="hero-stat-label">LLC en Florida</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">B2B</div>
+            <div class="hero-stat-label">Solo empresas</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bridge Diagram -->
+      <div class="bridge-diagram" role="img" aria-label="Diagrama: empresas latinoamericanas conectadas a proveedores de EE.UU. a través de Altrix Solutions LLC">
+        <div class="bridge-nodes">
+          <!-- LATAM -->
+          <div class="bridge-node">
+            <div class="bridge-node-icon latam" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1B4FBB" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </div>
+            <div class="bridge-node-label">LATINOAMÉRICA</div>
+            <div class="bridge-node-sub">Tu empresa</div>
+          </div>
+
+          <!-- Arrow 1 -->
+          <div class="bridge-connector" aria-hidden="true">
+            <div class="bridge-arrow-row">
+              <div class="bridge-arrow-line"></div>
+              <div class="bridge-arrow-tip"></div>
+            </div>
+          </div>
+
+          <!-- ALTRIX -->
+          <div class="bridge-node">
+            <div class="bridge-node-icon altrix" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <path d="M8 21h8M12 17v4"/>
+                <path d="m9 8 3 3 3-3"/>
+              </svg>
+            </div>
+            <div class="bridge-node-label">ALTRIX LLC</div>
+            <div class="bridge-node-sub">Miami, Florida</div>
+          </div>
+
+          <!-- Arrow 2 -->
+          <div class="bridge-connector" aria-hidden="true">
+            <div class="bridge-arrow-row">
+              <div class="bridge-arrow-line"></div>
+              <div class="bridge-arrow-tip"></div>
+            </div>
+          </div>
+
+          <!-- USA -->
+          <div class="bridge-node">
+            <div class="bridge-node-icon usa" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0D1B3E" stroke-width="1.5">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </div>
+            <div class="bridge-node-label">EE.UU.</div>
+            <div class="bridge-node-sub">Proveedores norteamericanos</div>
+          </div>
+        </div>
+
+        <!-- Service tags -->
+        <div class="bridge-services-list" aria-label="Servicios habilitados">
+          <div class="bridge-service-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B4FBB" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Contratos en USD
+          </div>
+          <div class="bridge-service-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B4FBB" stroke-width="2" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            Merchant accounts
+          </div>
+          <div class="bridge-service-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B4FBB" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            Facturación USD
+          </div>
+          <div class="bridge-service-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B4FBB" stroke-width="2" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            Trading corporativo
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICIOS ─────────────────────────────────────────────────────── -->
+<section id="servicios" aria-labelledby="servicios-title">
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <p class="section-label">Servicios</p>
+        <h2 class="section-title" id="servicios-title">Cuatro pilares.<br />Una sola estructura legal.</h2>
+      </div>
+      <p class="section-sub" style="max-width:380px;">
+        Cada operación ocurre bajo el paraguas de la LLC de Altrix — con contratos firmados,
+        facturas válidas y trazabilidad completa.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- 01 -->
+      <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="service-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B4FBB" stroke-width="1.75">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div class="service-num">01</div>
+        <h3 class="service-title">Intermediación Comercial</h3>
+        <p class="service-desc">
+          Altrix firma los contratos y emite las facturas en USD entre tu empresa latinoamericana
+          y los proveedores norteamericanos. Tu operación queda respaldada legalmente,
+          aunque no tengas presencia en EE.UU.
+        </p>
+        <div class="service-tags">
+          <span class="service-tag">Contratos</span>
+          <span class="service-tag">Facturas USD</span>
+          <span class="service-tag">Respaldo legal</span>
+        </div>
+      </div>
+
+      <!-- 02 -->
+      <div class="service-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="service-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B4FBB" stroke-width="1.75">
+            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+            <line x1="1" y1="10" x2="23" y2="10"/>
+          </svg>
+        </div>
+        <div class="service-num">02</div>
+        <h3 class="service-title">LLC como Vehículo</h3>
+        <p class="service-desc">
+          Usamos la LLC de Altrix para habilitarte acceso a Stripe, cuentas merchant
+          y servicios financieros de EE.UU. que normalmente están restringidos a empresas
+          con presencia legal local.
+        </p>
+        <div class="service-tags">
+          <span class="service-tag">Stripe</span>
+          <span class="service-tag">Merchant account</span>
+          <span class="service-tag">Finanzas US</span>
+        </div>
+      </div>
+
+      <!-- 03 -->
+      <div class="service-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="service-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B4FBB" stroke-width="1.75">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+            <polyline points="17 6 23 6 23 12"/>
+          </svg>
+        </div>
+        <div class="service-num">03</div>
+        <h3 class="service-title">Trading & Operaciones</h3>
+        <p class="service-desc">
+          Facilitamos la compra de activos digitales, commodities y operaciones de trading
+          bajo paraguas legal. Cada transacción tiene estructura contractual, trazabilidad
+          y factura válida en dólares.
+        </p>
+        <div class="service-tags">
+          <span class="service-tag">Activos digitales</span>
+          <span class="service-tag">Commodities</span>
+          <span class="service-tag">Trading</span>
+        </div>
+      </div>
+
+      <!-- 04 -->
+      <div class="service-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="service-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B4FBB" stroke-width="1.75">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <div class="service-num">04</div>
+        <h3 class="service-title">Asesoría Corporativa</h3>
+        <p class="service-desc">
+          Orientamos a tu empresa en regulaciones de EE.UU., apertura de cuentas bancarias
+          internacionales y estrategias para establecer presencia corporativa en el mercado
+          norteamericano de forma correcta y sostenible.
+        </p>
+        <div class="service-tags">
+          <span class="service-tag">Regulaciones</span>
+          <span class="service-tag">Cuentas US</span>
+          <span class="service-tag">Expansión</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── CÓMO FUNCIONA ─────────────────────────────────────────────────── -->
+<section id="como-funciona" aria-labelledby="como-title">
+  <div class="container">
+    <div class="how-header" data-aos="fade-up">
+      <p class="section-label">Proceso</p>
+      <h2 class="section-title" id="como-title">Sin burocracia innecesaria.<br />Sin pasos que no suman.</h2>
+      <p class="section-sub" style="color: var(--slate); margin-top: 16px;">
+        Tres pasos claros desde que nos contactas hasta que tu operación está activa
+        y respaldada legalmente.
+      </p>
+    </div>
+
+    <div class="steps-grid">
+
+      <div class="step-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="step-num" aria-hidden="true">01</div>
+        <div class="step-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B4FBB" stroke-width="1.75">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <h3 class="step-title">Nos contactas y describes tu operación</h3>
+        <p class="step-desc">
+          Cuéntanos qué necesitas: con qué proveedor quieres trabajar, qué tipo de transacción,
+          en qué sector y qué montos están involucrados. La primera consulta no tiene costo.
+        </p>
+      </div>
+
+      <div class="step-arrow" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </div>
+
+      <div class="step-card" data-aos="fade-up" data-aos-delay="120">
+        <div class="step-num" aria-hidden="true">02</div>
+        <div class="step-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B4FBB" stroke-width="1.75">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+        </div>
+        <h3 class="step-title">Evaluamos y proponemos estructura</h3>
+        <p class="step-desc">
+          Altrix analiza la operación, verifica viabilidad legal y te propone la estructura
+          contractual más eficiente. Te explicamos exactamente qué firmamos, qué cubre
+          y cómo se ejecuta el flujo de dinero.
+        </p>
+      </div>
+
+      <div class="step-arrow" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </div>
+
+      <div class="step-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="step-num" aria-hidden="true">03</div>
+        <div class="step-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B4FBB" stroke-width="1.75">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <h3 class="step-title">Ejecutamos con contrato y factura válida</h3>
+        <p class="step-desc">
+          Firmamos bajo la LLC de Altrix, emitimos la factura en USD y ejecutamos la operación
+          con respaldo legal completo. Tú te concentras en tu negocio; nosotros manejamos
+          el lado norteamericano.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── POR QUÉ ALTRIX ────────────────────────────────────────────────── -->
+<section id="por-que-altrix" aria-labelledby="why-title">
+  <div class="container">
+    <div class="why-inner">
+
+      <div class="why-left" data-aos="fade-right">
+        <p class="section-label">Por qué Altrix</p>
+        <h2 class="section-title" id="why-title">Contacto directo.<br />Sin capas.<br />Sin excusas.</h2>
+        <p class="section-sub">
+          No somos un directorio de servicios. Somos la contraparte que firma el contrato,
+          emite la factura y responde con nombre propio cuando algo necesita resolverse.
+        </p>
+
+        <div class="why-sectors">
+          <p class="why-sectors-label">Sectores donde operamos</p>
+          <div class="why-sectors-chips">
+            <span class="why-chip">Tecnología</span>
+            <span class="why-chip">Energía</span>
+            <span class="why-chip">Servicios digitales</span>
+            <span class="why-chip">Commodities</span>
+            <span class="why-chip">Finanzas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="differentiators" data-aos="fade-left">
+
+        <div class="diff-item">
+          <div class="diff-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B4FBB" stroke-width="1.75">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <div>
+            <div class="diff-title">LLC activa en Florida</div>
+            <div class="diff-desc">Entidad registrada en el estado de Florida, con número EIN, historial operativo y capacidad legal para firmar contratos vinculantes en EE.UU.</div>
+          </div>
+        </div>
+
+        <div class="diff-item">
+          <div class="diff-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B4FBB" stroke-width="1.75">
+              <line x1="12" y1="1" x2="12" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="diff-title">Operaciones en USD con respaldo contractual</div>
+            <div class="diff-desc">Todas las transacciones se facturan en dólares americanos bajo contratos legalmente vinculantes — sin ambigüedades ni riesgos operativos no cubiertos.</div>
+          </div>
+        </div>
+
+        <div class="diff-item">
+          <div class="diff-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B4FBB" stroke-width="1.75">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="diff-title">Equipo bilingüe español–inglés</div>
+            <div class="diff-desc">Nos comunicamos en castellano con tu empresa y en inglés con los proveedores norteamericanos. Sin pérdida en traducción, sin malentendidos comerciales.</div>
+          </div>
+        </div>
+
+        <div class="diff-item">
+          <div class="diff-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B4FBB" stroke-width="1.75">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.07 6.07l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="diff-title">Contacto directo, sin intermediarios</div>
+            <div class="diff-desc">Hablas directamente con quien toma las decisiones. No hay niveles de soporte, no hay tickets: hay una persona con nombre y cargo que responde en menos de 24 horas.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACTO ───────────────────────────────────────────────────────── -->
+<section id="contacto" aria-labelledby="contacto-title">
+  <div class="container">
+    <div class="contact-inner">
+
+      <!-- Info -->
+      <div class="contact-info" data-aos="fade-right">
+        <p class="section-label">Contacto</p>
+        <h2 class="section-title" id="contacto-title">Primera consulta<br />sin costo.</h2>
+        <p class="section-sub">
+          Cuéntanos tu operación. Evaluamos la viabilidad en menos de 24 horas
+          y te respondemos con una propuesta concreta — no con una plantilla genérica.
+        </p>
+
+        <div class="contact-details">
+          <div class="contact-detail">
+            <div class="contact-detail-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B4FBB" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Dirección</div>
+              <div class="contact-detail-value">2S Biscayne Blvd Suite 3200 #5924<br />Miami, Florida 33131, EE.UU.</div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B4FBB" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.07 6.07l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Teléfono</div>
+              <a href="tel:+13056868135" class="contact-detail-value">+1 305-686-8135</a>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B4FBB" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Email</div>
+              <a href="mailto:info@altrixsolutionsllc.com" class="contact-detail-value">info@altrixsolutionsllc.com</a>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B4FBB" stroke-width="2">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">LinkedIn</div>
+              <a href="https://www.linkedin.com/company/109778846/" target="_blank" rel="noopener noreferrer" class="contact-detail-value">Altrix Solutions LLC</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-promise">
+          <div class="contact-promise-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B4FBB" stroke-width="1.75">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <p class="contact-promise-text">
+            <strong>Respondemos en menos de 24 horas.</strong> Primera consulta sin costo,
+            sin compromiso. Si no podemos ayudarte, te lo decimos directamente.
+          </p>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="contact-form-wrap" data-aos="fade-left">
+        <h3 class="form-title">Cuéntanos tu operación</h3>
+
+        <div id="form-success" class="form-success" role="alert" aria-live="polite">
+          <div class="form-success-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1B4FBB" stroke-width="2">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <h3>Mensaje enviado</h3>
+          <p>Recibimos tu consulta. Nos ponemos en contacto en menos de 24 horas.</p>
+        </div>
+
+        <form id="contact-form" novalidate aria-label="Formulario de contacto">
+          <div class="form-grid">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="nombre">Nombre <span aria-label="requerido">*</span></label>
+                <input class="form-input" type="text" id="nombre" name="nombre" placeholder="Tu nombre" required autocomplete="given-name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="empresa">Empresa <span aria-label="requerido">*</span></label>
+                <input class="form-input" type="text" id="empresa" name="empresa" placeholder="Nombre de tu empresa" required autocomplete="organization" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="email">Email <span aria-label="requerido">*</span></label>
+                <input class="form-input" type="email" id="email" name="email" placeholder="tu@empresa.com" required autocomplete="email" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pais">País <span aria-label="requerido">*</span></label>
+                <select class="form-select" id="pais" name="pais" required>
+                  <option value="" disabled selected>Selecciona tu país</option>
+                  <option value="Bolivia">Bolivia</option>
+                  <option value="Argentina">Argentina</option>
+                  <option value="Colombia">Colombia</option>
+                  <option value="Chile">Chile</option>
+                  <option value="Peru">Perú</option>
+                  <option value="Mexico">México</option>
+                  <option value="Ecuador">Ecuador</option>
+                  <option value="Venezuela">Venezuela</option>
+                  <option value="Paraguay">Paraguay</option>
+                  <option value="Uruguay">Uruguay</option>
+                  <option value="Panama">Panamá</option>
+                  <option value="Guatemala">Guatemala</option>
+                  <option value="Costa Rica">Costa Rica</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="tipo">Tipo de consulta <span aria-label="requerido">*</span></label>
+              <select class="form-select" id="tipo" name="tipo" required>
+                <option value="" disabled selected>¿En qué podemos ayudarte?</option>
+                <option value="intermediacion">Intermediación comercial con proveedor de EE.UU.</option>
+                <option value="llc">Usar LLC de Altrix para Stripe / merchant account</option>
+                <option value="trading">Trading o compra de activos digitales / commodities</option>
+                <option value="asesoria">Asesoría corporativa / expansión a EE.UU.</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="mensaje">Descripción de la operación <span aria-label="requerido">*</span></label>
+              <textarea class="form-textarea" id="mensaje" name="mensaje" placeholder="Describe brevemente qué necesitas: con qué proveedor trabajarás, qué tipo de operación, montos aproximados..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary form-submit">
+              Enviar consulta
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo-main">ALTRIX</div>
+        <div class="footer-logo-sub">Solutions LLC</div>
+        <p class="footer-tagline">
+          El puente legal entre Latinoamérica y EE.UU.<br />
+          LLC registrada en Miami, Florida.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <p class="footer-col-title">Servicios</p>
+          <ul>
+            <li><a href="#servicios">Intermediación Comercial</a></li>
+            <li><a href="#servicios">LLC como Vehículo</a></li>
+            <li><a href="#servicios">Trading & Operaciones</a></li>
+            <li><a href="#servicios">Asesoría Corporativa</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Empresa</p>
+          <ul>
+            <li><a href="#como-funciona">Cómo funciona</a></li>
+            <li><a href="#por-que-altrix">Por qué Altrix</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="https://www.linkedin.com/company/109778846/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Contacto</p>
+          <ul>
+            <li><a href="tel:+13056868135">+1 305-686-8135</a></li>
+            <li><a href="mailto:info@altrixsolutionsllc.com">info@altrixsolutionsllc.com</a></li>
+            <li><a href="#contacto">Miami, Florida</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        © <span id="year"></span> Altrix Solutions LLC. Todos los derechos reservados.
+      </p>
+      <div class="footer-legal">
+        <a href="#hero">Inicio</a>
+        <a href="mailto:info@altrixsolutionsllc.com">Contacto legal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  // ─── AOS INIT ────────────────────────────────────────────────────────
+  AOS.init({
+    duration: 600,
+    easing: 'ease-out-cubic',
+    once: true,
+    offset: 60
+  });
+
+  // ─── YEAR ─────────────────────────────────────────────────────────────
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ─── NAV SCROLL STATE ─────────────────────────────────────────────────
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  // ─── HAMBURGER MENU ───────────────────────────────────────────────────
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  // Close on mobile link click
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // Close on outside click
+  document.addEventListener('click', (e) => {
+    if (!nav.contains(e.target) && !mobileMenu.contains(e.target)) {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+  });
+
+  // ─── ACTIVE NAV LINK (scroll spy) ─────────────────────────────────────
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          link.style.color = link.getAttribute('href') === `#${id}` ? 'var(--blue)' : '';
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => observer.observe(s));
+
+  // ─── CONTACT FORM ─────────────────────────────────────────────────────
+  const form = document.getElementById('contact-form');
+  const formSuccess = document.getElementById('form-success');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    // Validate all required fields
+    const fields = form.querySelectorAll('[required]');
+    let valid = true;
+
+    fields.forEach(field => {
+      if (!field.value.trim() || (field.type === 'email' && !field.validity.valid)) {
+        field.focus();
+        field.style.borderColor = 'var(--red)';
+        field.style.boxShadow = '0 0 0 3px rgba(230,51,41,0.12)';
+        valid = false;
+      } else {
+        field.style.borderColor = '';
+        field.style.boxShadow = '';
+      }
+    });
+
+    if (!valid) return;
+
+    // Build mailto
+    const data = new FormData(form);
+    const subject = encodeURIComponent(`Consulta Altrix — ${data.get('empresa')} (${data.get('pais')})`);
+    const body = encodeURIComponent(
+      `Nombre: ${data.get('nombre')}\n` +
+      `Empresa: ${data.get('empresa')}\n` +
+      `País: ${data.get('pais')}\n` +
+      `Email: ${data.get('email')}\n` +
+      `Tipo de consulta: ${data.get('tipo')}\n\n` +
+      `Descripción:\n${data.get('mensaje')}`
+    );
+
+    window.location.href = `mailto:info@altrixsolutionsllc.com?subject=${subject}&body=${body}`;
+
+    // Show success message
+    form.style.display = 'none';
+    formSuccess.classList.add('show');
+  });
+
+  // Reset error styles on input
+  form.querySelectorAll('input, select, textarea').forEach(field => {
+    field.addEventListener('input', () => {
+      field.style.borderColor = '';
+      field.style.boxShadow = '';
+    });
+  });
+</script>
+
+</body>
+</html>
